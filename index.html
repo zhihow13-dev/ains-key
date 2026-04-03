@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AINS+ Token Generator</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1e272e; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .container { background-color: #2f3640; padding: 40px; border-radius: 15px; text-align: center; border: 2px solid #00cec9; }
+        h1 { color: #00cec9; margin-top: 0; }
+        .token-box { background-color: #1e272e; padding: 15px; font-size: 24px; font-weight: bold; color: #00cec9; border-radius: 8px; margin: 20px 0; border: 1px dashed #718093; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 AINS+ API Token</h1>
+        <p>Copy your daily authorization token below:</p>
+        <div class="token-box" id="token-display">Generating...</div>
+        <p style="color: #ff7675; font-size: 12px;">⚠️ This token will expire at midnight.</p>
+    </div>
+    <script>
+        const d = new Date();
+        const secret = "AinsProAuth_2024"; 
+        const rawString = btoa(d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + secret);
+        const clean = rawString.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        document.getElementById("token-display").innerText = `AINS-${clean.substring(0,4)}-${clean.substring(4,8)}-${clean.substring(8,12)}`;
+    </script>
+</body>
+</html>
